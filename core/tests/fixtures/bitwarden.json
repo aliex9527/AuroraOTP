@@ -1,0 +1,32 @@
+{
+  "encrypted": false,
+  "folders": [],
+  "items": [
+    {
+      "id": "1",
+      "name": "Amazon",
+      "type": 1,
+      "login": {
+        "username": "alice",
+        "totp": "otpauth://totp/Amazon:alice?secret=JBSWY3DPEHPK3PXP&issuer=Amazon&algorithm=SHA1&digits=6&period=30"
+      }
+    },
+    {
+      "id": "2",
+      "name": "GitHub",
+      "type": 1,
+      "login": {
+        "username": "bob",
+        "totp": "JBSWY3DPEHPK3PXP"
+      }
+    },
+    {
+      "id": "3",
+      "name": "NoTotp",
+      "type": 1,
+      "login": {
+        "username": "x"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[package]
+name = "otpvault-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OTPVault —— 纯 Rust 编写的 Android OTP (TOTP/HOTP) 令牌保险库"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[package.metadata.android]
+package = "com.otpvault.app"
+apk_name = "otpvault"
+resources = "res"
+build_targets = ["aarch64-linux-android", "x86_64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 35
+
+[package.metadata.android.application]
+label = "极光令牌"
+icon = "@mipmap/ic_launcher"
+has_code = true
+
+[package.metadata.android.application.activity]
+name = "com.otpvault.app.MainActivity"
+
+[package.metadata.android.signing.release]
+path = "keystore.jks"
+keystore_password = "otpvault-release"
+
+[dependencies]
+otpvault-core = { path = "../core" }
+rqrr = { version = "0.11", default-features = false }
+zeroize = "1.9"
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "android-native-activity"] }
+android-activity = "0.6.2"
+jni = "0.22.4"
+ndk-sys = { version = "0.6", features = ["media"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "clipboard"] }
+
+[[package.metadata.android.uses_feature]]
+name = "android.hardware.camera.any"
+required = false
+
+[[package.metadata.android.uses_feature]]
+name = "android.hardware.camera"
+required = false
+
+[[package.metadata.android.uses_feature]]
+name = "android.hardware.fingerprint"
+required = false
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.CAMERA"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.USE_BIOMETRIC"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.USE_FINGERPRINT"

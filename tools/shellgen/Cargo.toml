@@ -1,0 +1,8 @@
+[package]
+name = "otpvault-shellgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "纯 Rust 生成 OTPVault 的极简系统回调壳类（class 文件），不包含任何 Java 源码"
+
+[dependencies]

@@ -1,0 +1,22 @@
+{
+  "tokens": [
+    {
+      "type": "totp",
+      "algo": "SHA1",
+      "digits": 6,
+      "secret": "JBSWY3DPEHPK3PXP",
+      "period": 30,
+      "issuer": "GitHub",
+      "label": "alice"
+    },
+    {
+      "type": "hotp",
+      "algo": "SHA1",
+      "digits": 6,
+      "secret": "JBSWY3DPEHPK3PXP",
+      "issuer": "Corp",
+      "label": "bob",
+      "counter": 2
+    }
+  ]
+}

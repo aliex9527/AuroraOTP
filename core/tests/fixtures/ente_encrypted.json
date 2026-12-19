@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kdfParams": {
+    "memLimit": 4096,
+    "opsLimit": 3,
+    "salt": "c2FsdA=="
+  },
+  "encryptedData": "ZGF0YQ==",
+  "encryptionNonce": "bm9uY2U="
+}
